@@ -1,0 +1,67 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+# Copyright (c) 2026 Jebel-Quant
+# SPDX-License-Identifier: MIT
+[project]
+license = "MIT"
+license-files = ["LICENSE"]
+classifiers = [
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+]
+name = "mofinopt"
+version = "0.6.0"
+description = "A Pythonic interface to the MOSEK optimization solver."
+readme = "README.md"
+authors = [
+    { name = "Thomas Schmelzer", email = "thomas.schmelzer@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "mosek>=11.2.11",
+    "numpy>=2.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.11.28,<0.15.0"]
+build-backend = "uv_build"
+
+[project.urls]
+Homepage = "https://github.com/Jebel-Quant/moFinOpt"
+Repository = "https://github.com/Jebel-Quant/moFinOpt"
+
+[dependency-groups]
+dev = [
+    "pandas>=2.2.3",
+]
+test = [
+    "pytest>=9.1.1",
+    "pytest-cov>=5.0",
+]
+
+[tool.rhiza-task]
+# The book's mkdocstrings needs to import mofinopt (src layout), so install the project
+# into the docs build environment alongside the default plugin.
+mkdocs-extra-packages = ["mkdocstrings[python]", "."]
+
+[tool.deptry.per_rule_ignores]
+# Only the notebooks use these, and each notebook declares them in its own header (PEP 723).
+DEP001 = ["cvxcla", "marimo", "plotly"]
+
+[tool.bumpversion]
+current_version = "0.6.0"
+tag = false
+commit = false
+allow_dirty = false
+
+[[tool.bumpversion.files]]
+filename = "pyproject.toml"
+regex = true
+search = '(?ms)^\[project\]((?:(?!^\[)[\s\S])*?)^version = "{current_version}"'
+replace = '[project]\1version = "{new_version}"'
+
+[[tool.bumpversion.files]]
+filename = "uv.lock"
+search = "name = \"mofinopt\"\nversion = \"{current_version}\""
+replace = "name = \"mofinopt\"\nversion = \"{new_version}\""

@@ -1,0 +1,13 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+# Copyright (c) 2026 Jebel-Quant
+# SPDX-License-Identifier: MIT
+# The snippets are printed in docs/companion/companion.tex, where about 92 characters
+# fit on a line; everything else follows the repository's ruff settings.
+extend = "../../../ruff.toml"
+line-length = 92
+
+# Group imports as CodeFactor does, which lints from the repository root: mofinopt is
+# this project's package, cookbook_data an outside module the listings import.
+[lint.isort]
+known-first-party = ["mofinopt"]
+known-third-party = ["cookbook_data"]
